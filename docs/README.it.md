@@ -17,22 +17,22 @@ Strumento indipendente e database SQLite di segmenti saltabili degli episodi ani
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## Il database in numeri
 
-**61,191 episodi normalizzati · 269,598 intervalli · 139,670 consensi**
+**61,257 episodi normalizzati · 270,940 intervalli · 139,799 consensi**
 
 Sono metriche diverse, da non sommare come titoli o scene. Gli intervalli nativi non risolti sono consultabili ma non contano come episodi normalizzati.
 
 | Indicatore | Valore |
 | --- | ---: |
-| Titoli AMDB con intervalli | **4,808** |
-| Episodi normalizzati | **61,191** |
-| Intervalli associati | **269,598** |
-| Intervalli nativi non risolti | **81,675** |
-| Intervalli di consenso | **139,670** |
-| Collegamenti del consenso | **242,276** |
-| Record di prova | **395,005** |
+| Titoli AMDB con intervalli | **4,812** |
+| Episodi normalizzati | **61,257** |
+| Intervalli associati | **270,940** |
+| Intervalli nativi non risolti | **81,684** |
+| Intervalli di consenso | **139,799** |
+| Collegamenti del consenso | **243,618** |
+| Record di prova | **396,373** |
 | Snapshot delle fonti | **8** |
-| Dimensione SQLite | **71.0 MiB** |
-| SQLite compresso | **18.4 MiB** |
+| Dimensione SQLite | **71.2 MiB** |
+| SQLite compresso | **18.5 MiB** |
 
 ### Prestazioni delle query locali
 
@@ -40,23 +40,23 @@ Sono metriche diverse, da non sommare come titoli o scene. Gli intervalli nativi
 
 | Indicatore | Valore |
 | --- | ---: |
-| Mediana | **0.404 ms** |
-| p95 | **0.455 ms** |
-| p99 | **0.504 ms** |
-| Query sequenziali/s | **2,441** |
+| Mediana | **0.591 ms** |
+| p95 | **0.719 ms** |
+| p99 | **0.986 ms** |
+| Query sequenziali/s | **1,632** |
 
 **Intervalli di consenso**
 
 | Indicatore | Valore |
 | --- | ---: |
-| Mediana | **0.358 ms** |
-| p95 | **0.383 ms** |
-| p99 | **0.403 ms** |
-| Query sequenziali/s | **2,773** |
+| Mediana | **0.547 ms** |
+| p95 | **0.580 ms** |
+| p99 | **0.646 ms** |
+| Query sequenziali/s | **1,815** |
 
 Query sequenziali con cache calda sulla SQLite pubblicata, Linux / Python 3.12; 250 episodi × 2 round. Non misura la latenza API.
 
-Snapshot della release: **2026-11-29**, [v2026.11.29.45](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.11.29.45). [Manifest attuale](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Snapshot della release: **2026-11-30**, [v2026.11.30.46](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.11.30.46). [Manifest attuale](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 

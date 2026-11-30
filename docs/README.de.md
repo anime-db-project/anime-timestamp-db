@@ -17,22 +17,22 @@ Ein eigenständiges SQLite-Projekt für überspringbare Anime-Segmente wie Openi
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## Datenbank in Zahlen
 
-**61,191 normalisierte Folgen · 269,598 zugeordnete Intervalle · 139,670 Konsensintervalle**
+**61,257 normalisierte Folgen · 270,940 zugeordnete Intervalle · 139,799 Konsensintervalle**
 
 Dies sind separate Kennzahlen und keine addierbaren Titelzahlen. Quelleneigene Bereiche bleiben abrufbar, gelten aber nicht als normalisierte Episoden.
 
 | Kennzahl | Wert |
 | --- | ---: |
-| AMDB-Titel mit Zeitstempeln | **4,808** |
-| Normalisierte Folgen | **61,191** |
-| Zugeordnete Intervalle | **269,598** |
-| Quelleneigene Intervalle | **81,675** |
-| Konsensintervalle | **139,670** |
-| Konsensmitgliedschaften | **242,276** |
-| Evidenzrecords | **395,005** |
+| AMDB-Titel mit Zeitstempeln | **4,812** |
+| Normalisierte Folgen | **61,257** |
+| Zugeordnete Intervalle | **270,940** |
+| Quelleneigene Intervalle | **81,684** |
+| Konsensintervalle | **139,799** |
+| Konsensmitgliedschaften | **243,618** |
+| Evidenzrecords | **396,373** |
 | Quell-Snapshots | **8** |
-| SQLite-Größe | **71.0 MiB** |
-| Komprimierte SQLite-Größe | **18.4 MiB** |
+| SQLite-Größe | **71.2 MiB** |
+| Komprimierte SQLite-Größe | **18.5 MiB** |
 
 ### Lokale Abfrageleistung
 
@@ -40,23 +40,23 @@ Dies sind separate Kennzahlen und keine addierbaren Titelzahlen. Quelleneigene B
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Median | **0.404 ms** |
-| p95 | **0.455 ms** |
-| p99 | **0.504 ms** |
-| Sequentielle Abfragen/s | **2,441** |
+| Median | **0.591 ms** |
+| p95 | **0.719 ms** |
+| p99 | **0.986 ms** |
+| Sequentielle Abfragen/s | **1,632** |
 
 **Konsensintervalle**
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Median | **0.358 ms** |
-| p95 | **0.383 ms** |
-| p99 | **0.403 ms** |
-| Sequentielle Abfragen/s | **2,773** |
+| Median | **0.547 ms** |
+| p95 | **0.580 ms** |
+| p99 | **0.646 ms** |
+| Sequentielle Abfragen/s | **1,815** |
 
 Sequentielle Abfragen auf Release-SQLite mit warmem Cache, Linux / Python 3.12; 250 Folgen × 2 Runden. Keine API-/Netzwerklatenz.
 
-Release-Snapshot: **2026-11-29**, [v2026.11.29.45](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.11.29.45). [Aktuelles Manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Release-Snapshot: **2026-11-30**, [v2026.11.30.46](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.11.30.46). [Aktuelles Manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 

@@ -17,22 +17,22 @@ A standalone tool and SQLite dataset for anime episode skip intervals: openings,
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## Database at a glance
 
-**61,191 normalized episodes · 269,598 mapped intervals · 139,670 consensus intervals**
+**61,257 normalized episodes · 270,940 mapped intervals · 139,799 consensus intervals**
 
 These are separate metrics and must not be added as unique anime or scenes. Source-only observations are accessible but are not counted as normalized episodes.
 
 | Metric | Value |
 | --- | ---: |
-| AMDB titles with timestamp data | **4,808** |
-| Normalized episodes | **61,191** |
-| Mapped source intervals | **269,598** |
-| Unresolved source-only intervals | **81,675** |
-| Consensus intervals | **139,670** |
-| Consensus evidence memberships | **242,276** |
-| Evidence records | **395,005** |
+| AMDB titles with timestamp data | **4,812** |
+| Normalized episodes | **61,257** |
+| Mapped source intervals | **270,940** |
+| Unresolved source-only intervals | **81,684** |
+| Consensus intervals | **139,799** |
+| Consensus evidence memberships | **243,618** |
+| Evidence records | **396,373** |
 | Input snapshots | **8** |
-| Runtime SQLite size | **71.0 MiB** |
-| Compressed SQLite size | **18.4 MiB** |
+| Runtime SQLite size | **71.2 MiB** |
+| Compressed SQLite size | **18.5 MiB** |
 
 ### Local lookup performance
 
@@ -40,23 +40,23 @@ These are separate metrics and must not be added as unique anime or scenes. Sour
 
 | Metric | Value |
 | --- | ---: |
-| Median | **0.404 ms** |
-| p95 | **0.455 ms** |
-| p99 | **0.504 ms** |
-| Sequential queries/s | **2,441** |
+| Median | **0.591 ms** |
+| p95 | **0.719 ms** |
+| p99 | **0.986 ms** |
+| Sequential queries/s | **1,632** |
 
 **Consensus intervals**
 
 | Metric | Value |
 | --- | ---: |
-| Median | **0.358 ms** |
-| p95 | **0.383 ms** |
-| p99 | **0.403 ms** |
-| Sequential queries/s | **2,773** |
+| Median | **0.547 ms** |
+| p95 | **0.580 ms** |
+| p99 | **0.646 ms** |
+| Sequential queries/s | **1,815** |
 
 Warm-cache sequential read-only queries on released SQLite, Linux / Python 3.12; 250 sampled episodes × 2 rounds. These are local lookup measurements, not network/API latency.
 
-Release snapshot: **2026-11-29**, [v2026.11.29.45](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.11.29.45). [Current release manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Release snapshot: **2026-11-30**, [v2026.11.30.46](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.11.30.46). [Current release manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 

@@ -17,22 +17,22 @@ Outil autonome et base SQLite d'intervalles à ignorer dans les épisodes d'anim
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## La base en chiffres
 
-**61,191 épisodes normalisés · 269,598 intervalles · 139,670 consensus**
+**61,257 épisodes normalisés · 270,940 intervalles · 139,799 consensus**
 
 Ces nombres mesurent des choses différentes et ne se cumulent pas comme des titres. Les plages natives non résolues restent consultables mais ne sont pas comptées comme épisodes normalisés.
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Titres AMDB avec intervalles | **4,808** |
-| Épisodes normalisés | **61,191** |
-| Intervalles associés | **269,598** |
-| Plages non résolues | **81,675** |
-| Intervalles de consensus | **139,670** |
-| Membres des consensus | **242,276** |
-| Enregistrements de preuves | **395,005** |
+| Titres AMDB avec intervalles | **4,812** |
+| Épisodes normalisés | **61,257** |
+| Intervalles associés | **270,940** |
+| Plages non résolues | **81,684** |
+| Intervalles de consensus | **139,799** |
+| Membres des consensus | **243,618** |
+| Enregistrements de preuves | **396,373** |
 | Snapshots de sources | **8** |
-| Taille SQLite | **71.0 MiB** |
-| SQLite compressée | **18.4 MiB** |
+| Taille SQLite | **71.2 MiB** |
+| SQLite compressée | **18.5 MiB** |
 
 ### Performance des recherches locales
 
@@ -40,23 +40,23 @@ Ces nombres mesurent des choses différentes et ne se cumulent pas comme des tit
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Médiane | **0.404 ms** |
-| p95 | **0.455 ms** |
-| p99 | **0.504 ms** |
-| Requêtes séquentielles/s | **2,441** |
+| Médiane | **0.591 ms** |
+| p95 | **0.719 ms** |
+| p99 | **0.986 ms** |
+| Requêtes séquentielles/s | **1,632** |
 
 **Intervalles de consensus**
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Médiane | **0.358 ms** |
-| p95 | **0.383 ms** |
-| p99 | **0.403 ms** |
-| Requêtes séquentielles/s | **2,773** |
+| Médiane | **0.547 ms** |
+| p95 | **0.580 ms** |
+| p99 | **0.646 ms** |
+| Requêtes séquentielles/s | **1,815** |
 
 Lectures séquentielles sur SQLite publiée avec cache chaud, Linux / Python 3.12 ; 250 épisodes × 2 tours. Ce n'est pas la latence réseau/API.
 
-Instantané de version: **2026-11-29**, [v2026.11.29.45](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.11.29.45). [Manifeste actuel](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Instantané de version: **2026-11-30**, [v2026.11.30.46](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.11.30.46). [Manifeste actuel](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 
