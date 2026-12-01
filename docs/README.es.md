@@ -17,22 +17,22 @@ Herramienta independiente y base SQLite de segmentos saltables de anime — aper
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## El dataset en cifras
 
-**61,257 episodios normalizados · 270,940 intervalos · 139,799 consensos**
+**61,411 episodios normalizados · 272,418 intervalos · 140,183 consensos**
 
 Son métricas diferentes y no deben sumarse como títulos o escenas. Los intervalos nativos sin resolver se pueden consultar, pero no cuentan como episodios normalizados.
 
 | Indicador | Valor |
 | --- | ---: |
-| Títulos AMDB con intervalos | **4,812** |
-| Episodios normalizados | **61,257** |
-| Intervalos asociados | **270,940** |
-| Intervalos nativos no resueltos | **81,684** |
-| Intervalos de consenso | **139,799** |
-| Relaciones de consenso | **243,618** |
-| Registros de evidencia | **396,373** |
+| Títulos AMDB con intervalos | **4,820** |
+| Episodios normalizados | **61,411** |
+| Intervalos asociados | **272,418** |
+| Intervalos nativos no resueltos | **81,686** |
+| Intervalos de consenso | **140,183** |
+| Relaciones de consenso | **245,096** |
+| Registros de evidencia | **397,914** |
 | Instantáneas de fuentes | **8** |
-| Tamaño SQLite | **71.2 MiB** |
-| SQLite comprimido | **18.5 MiB** |
+| Tamaño SQLite | **71.5 MiB** |
+| SQLite comprimido | **18.6 MiB** |
 
 ### Rendimiento de búsqueda local
 
@@ -40,23 +40,23 @@ Son métricas diferentes y no deben sumarse como títulos o escenas. Los interva
 
 | Indicador | Valor |
 | --- | ---: |
-| Mediana | **0.591 ms** |
-| p95 | **0.719 ms** |
-| p99 | **0.986 ms** |
-| Consultas secuenciales/s | **1,632** |
+| Mediana | **0.778 ms** |
+| p95 | **0.866 ms** |
+| p99 | **1.005 ms** |
+| Consultas secuenciales/s | **1,265** |
 
 **Intervalos de consenso**
 
 | Indicador | Valor |
 | --- | ---: |
-| Mediana | **0.547 ms** |
-| p95 | **0.580 ms** |
-| p99 | **0.646 ms** |
-| Consultas secuenciales/s | **1,815** |
+| Mediana | **0.724 ms** |
+| p95 | **0.761 ms** |
+| p99 | **0.787 ms** |
+| Consultas secuenciales/s | **1,371** |
 
 Consultas secuenciales con caché caliente sobre SQLite publicada, Linux / Python 3.12; 250 episodios × 2 rondas. No representan latencia de red/API.
 
-Versión de referencia: **2026-11-30**, [v2026.11.30.46](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.11.30.46). [Manifiesto actual](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Versión de referencia: **2026-12-01**, [v2026.12.01.47](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.01.47). [Manifiesto actual](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 
