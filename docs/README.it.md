@@ -42,23 +42,23 @@ Sono metriche diverse, da non sommare come titoli o scene. Gli intervalli nativi
 
 | Indicatore | Valore |
 | --- | ---: |
-| Mediana | **0.789 ms** |
-| p95 | **0.873 ms** |
-| p99 | **0.932 ms** |
-| Query sequenziali/s | **1,250** |
+| Mediana | **0.590 ms** |
+| p95 | **0.661 ms** |
+| p99 | **0.717 ms** |
+| Query sequenziali/s | **1,670** |
 
 **Intervalli di consenso**
 
 | Indicatore | Valore |
 | --- | ---: |
-| Mediana | **0.743 ms** |
-| p95 | **0.787 ms** |
-| p99 | **0.848 ms** |
-| Query sequenziali/s | **1,336** |
+| Mediana | **0.548 ms** |
+| p95 | **0.580 ms** |
+| p99 | **0.607 ms** |
+| Query sequenziali/s | **1,815** |
 
 Query sequenziali con cache calda sulla SQLite pubblicata, Linux / Python 3.12; 250 episodi × 2 round. Non misura la latenza API.
 
-Snapshot della release: **2026-12-03**, [v2026.12.03.49](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.49). [Manifest attuale](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Snapshot della release: **2026-12-03**, [v2026.12.03.50](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.50). [Manifest attuale](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 

@@ -42,23 +42,23 @@
 
 | 指標 | 値 |
 | --- | ---: |
-| 中央値 | **0.789 ms** |
-| p95 | **0.873 ms** |
-| p99 | **0.932 ms** |
-| 逐次検索/秒 | **1,250** |
+| 中央値 | **0.590 ms** |
+| p95 | **0.661 ms** |
+| p99 | **0.717 ms** |
+| 逐次検索/秒 | **1,670** |
 
 **合意区間**
 
 | 指標 | 値 |
 | --- | ---: |
-| 中央値 | **0.743 ms** |
-| p95 | **0.787 ms** |
-| p99 | **0.848 ms** |
-| 逐次検索/秒 | **1,336** |
+| 中央値 | **0.548 ms** |
+| p95 | **0.580 ms** |
+| p99 | **0.607 ms** |
+| 逐次検索/秒 | **1,815** |
 
 リリース SQLite へのキャッシュ済み逐次読み取り、Linux / Python 3.12。250話 × 2回。ネットワーク API の遅延ではありません。
 
-リリース時点: **2026-12-03**, [v2026.12.03.49](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.49). [最新マニフェスト](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+リリース時点: **2026-12-03**, [v2026.12.03.50](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.50). [最新マニフェスト](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 

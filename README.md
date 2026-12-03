@@ -42,23 +42,23 @@ These are separate metrics and must not be added as unique anime or scenes. Sour
 
 | Metric | Value |
 | --- | ---: |
-| Median | **0.789 ms** |
-| p95 | **0.873 ms** |
-| p99 | **0.932 ms** |
-| Sequential queries/s | **1,250** |
+| Median | **0.590 ms** |
+| p95 | **0.661 ms** |
+| p99 | **0.717 ms** |
+| Sequential queries/s | **1,670** |
 
 **Consensus intervals**
 
 | Metric | Value |
 | --- | ---: |
-| Median | **0.743 ms** |
-| p95 | **0.787 ms** |
-| p99 | **0.848 ms** |
-| Sequential queries/s | **1,336** |
+| Median | **0.548 ms** |
+| p95 | **0.580 ms** |
+| p99 | **0.607 ms** |
+| Sequential queries/s | **1,815** |
 
 Warm-cache sequential read-only queries on released SQLite, Linux / Python 3.12; 250 sampled episodes × 2 rounds. These are local lookup measurements, not network/API latency.
 
-Release snapshot: **2026-12-03**, [v2026.12.03.49](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.49). [Current release manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Release snapshot: **2026-12-03**, [v2026.12.03.50](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.50). [Current release manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 
