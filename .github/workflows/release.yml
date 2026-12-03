@@ -185,6 +185,18 @@ jobs:
         if: steps.existing_release.outputs.exists != 'true'
         run: cd artifacts && sha256sum --check SHA256SUMS
 
+      - name: Generate verified and navigable release notes
+        if: steps.existing_release.outputs.exists != 'true' && steps.compare.outputs.publish == 'true'
+        shell: bash
+        run: |
+          python scripts/render_release_notes.py \
+            --manifest artifacts/manifest.json \
+            --performance artifacts/performance.json \
+            --previous previous-release/manifest.json \
+            --tag "${{ steps.meta.outputs.tag }}" \
+            --output release-notes.md
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Publish database assets
         if: steps.existing_release.outputs.exists != 'true' && steps.compare.outputs.publish == 'true'
         env:
@@ -197,7 +209,7 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "$tag" \
-            --notes "Automated Anime Timestamp DB build with compact runtime/evidence SQLite assets, audit data and source notices. Stable title identities use the amdb:<anchor_id> namespace. GitHub provides the repository Source code (zip) and Source code (tar.gz) archives automatically; this project does not upload duplicate source bundles. See manifest.json for source hashes, schemas and counts."
+            --notes-file release-notes.md
 
       - name: Refresh seven README translations from published release
         if: steps.existing_release.outputs.exists != 'true' && steps.compare.outputs.publish == 'true'

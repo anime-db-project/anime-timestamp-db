@@ -7,12 +7,14 @@
 # anime-timestamp-db
 
 [![CI](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/ci.yml/badge.svg)](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/ci.yml)
-[![Releases](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/release.yml/badge.svg)](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/release.yml)
+[![Releases](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/release.yml/badge.svg)](https://github.com/anime-db-project/anime-timestamp-db/releases)
 [![Python](https://img.shields.io/badge/Python-3.11--3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Code license](https://img.shields.io/badge/Code-Apache%202.0-D22128.svg)](LICENSE)
 [![Data license](https://img.shields.io/badge/Data-ODbL%201.0%20%2B%20upstream%20terms-555555.svg)](DATA_LICENSE.md)
 
-A standalone tool and SQLite dataset for anime episode skip intervals: openings, endings, recaps, previews and related segments, with traceable source evidence.
+An independent SQLite collection of opening, ending, recap and other episode intervals. Normalized records are connected to AMDB identities; unresolved observations remain accessible under their source IDs.
+
+<a id="database-overview"></a>
 
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## Database at a glance
@@ -60,6 +62,48 @@ Release snapshot: **2026-12-03**, [v2026.12.03.48](https://github.com/anime-db-p
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 
+<a id="start-here"></a>
+
+**Start here.** Download the [latest SQLite release](https://github.com/anime-db-project/anime-timestamp-db/releases/latest) for local interval lookups. Source-only observations and consensus ranges have different semantics; check episode identities and source notices before using skip buttons.
+
+<a id="contents"></a>
+
+<details>
+<summary><strong>Contents and navigation</strong></summary>
+
+The overview remains visible; select a topic to expand its details.
+
+- [Database statistics](#database-overview)
+- [Key paths](#start-here)
+- **Using the project**
+  - [Features](#section-01)
+  - [Data sources](#section-02)
+  - [Source coverage and normalization](#section-03)
+  - [Identity and episode model](#section-04)
+  - [Runtime and evidence database schema](#section-05)
+  - [Consensus and provenance](#section-06)
+  - [Quick start](#section-07)
+  - [Command-line interface](#section-08)
+  - [Usage](#section-09)
+- **Architecture, data and operations**
+  - [Python integration](#section-10)
+  - [Practical ways to use the database](#section-11)
+  - [Additional external timestamp providers](#section-12)
+  - [API collection and release imports](#section-13)
+  - [Database and releases](#section-14)
+  - [Distribution files](#section-15)
+  - [Auditing and reproducibility](#section-16)
+  - [Integration boundaries](#section-17)
+  - [Documentation](#section-18)
+- **Additional technical references**
+  - [License and attribution](#section-19)
+
+</details>
+
+**Reference and usage guides.** The most useful sections are open. Larger inventories and advanced references can be expanded as needed.
+
+<a id="section-01"></a>
+
 ## Features
 
 - Normalize source intervals to anime and episode identities verified by Anime Mapping DB.
@@ -67,6 +111,8 @@ Release snapshot: **2026-12-03**, [v2026.12.03.48](https://github.com/anime-db-p
 - Combine independent observations into traceable consensus intervals without counting mirrors as independent votes.
 - Publish compact runtime data separately from detailed evidence, audit results and checksums.
 - Import supported bulk datasets and maintain checkpointed AniSkip / Anime Skip API collectors.
+
+<a id="section-02"></a>
 
 ## Data sources
 
@@ -82,7 +128,10 @@ Bulk builds use public datasets and an Anime Mapping DB snapshot. Two API collec
 
 Normalized records use the shared `amdb:<anchor_id>` identity. Cross-provider episode numbers are accepted only with verified mappings; incompatible or ambiguous observations remain source-only instead of being guessed. [Schema](docs/SCHEMA.md).
 
-## Source coverage and normalization
+<a id="section-03"></a>
+
+<details>
+<summary><strong>Source coverage and normalization</strong></summary>
 
 Timestamp sources vary in title ID systems, episode numbering and depth of coverage. A valid source interval does not automatically prove a matching MAL or AniList episode. The builder distinguishes normalized, source-only and rejected observations instead of fabricating equivalence.
 
@@ -92,7 +141,12 @@ Timestamp sources vary in title ID systems, episode numbering and depth of cover
 - Baha Anime Skip: source-specific `videoSn` episodes; these remain source-addressable without invented MAL/AniList episode identities.
 - AniSkip and Anime Skip APIs: checkpointed observations can supplement bulk inputs after validation and permission review.
 
-## Identity and episode model
+</details>
+
+<a id="section-04"></a>
+
+<details>
+<summary><strong>Identity and episode model</strong></summary>
 
 The title namespace is provided by Anime Mapping DB. A normalized title is stored as `anchor_id` and externally represented as `amdb:<anchor_id>`. The timestamp database does not copy the entire mapping graph or its external title aliases. Consumers resolving `mal`, `anilist`, `anidb` and other title IDs should supply `mappings.db` as a separate lookup database.
 
@@ -111,7 +165,12 @@ anime-mapping-db (verified amdb:<anchor_id>)
             source_segments
 ```
 
-## Runtime and evidence database schema
+</details>
+
+<a id="section-05"></a>
+
+<details>
+<summary><strong>Runtime and evidence database schema</strong></summary>
 
 `timestamps.db` contains the compact runtime representation used by applications. `titles` holds stable AMDB anchors; `episodes` describes normalized playback units; `episode_ids` stores proven provider-specific numbering; `episode_refs` records original source episode references; `segments` holds accepted normalized source intervals.
 
@@ -131,11 +190,20 @@ anime-mapping-db (verified amdb:<anchor_id>)
 
 `timestamps-evidence.db` provides auditable records of input snapshots, hashes, normalization decisions and original timing intervals. Unlike runtime SQLite, it is intended for reproducibility, source attribution and investigation, not ordinary playback queries. All stored time boundaries use integer milliseconds.
 
-## Consensus and provenance
+</details>
+
+<a id="section-06"></a>
+
+<details>
+<summary><strong>Consensus and provenance</strong></summary>
 
 Consensus is materialized separately from original observations. The weighted-median approach groups compatible intervals within a configured boundary tolerance, weights matching confidence and prevents replicas of one original lineage from counting as multiple independent votes. Non-eligible aggregate or uncertain rows remain queryable without influencing consensus.
 
 The default boundary tolerance is 5 seconds; builders may override it through `--consensus-tolerance-ms`. A consensus is a derived proposal, not an assertion that every streaming edition has identical timing. Consumers should inspect source evidence where accuracy is critical.
+
+</details>
+
+<a id="section-07"></a>
 
 ## Quick start
 
@@ -149,6 +217,8 @@ anime-timestamp-db build --output-dir artifacts
 anime-timestamp-db audit --db artifacts/timestamps.db --evidence-db artifacts/timestamps-evidence.db
 ```
 
+<a id="section-08"></a>
+
 ## Command-line interface
 
 The CLI covers initial schema creation, building, database inspection, audits, lookup and source-native discovery. `lookup` accepts either `--episode` or `--episode-key` and can filter source results or request consensus. When using provider IDs other than `amdb`, attach the matching version of Anime Mapping DB.
@@ -160,6 +230,8 @@ anime-timestamp-db lookup --db artifacts/timestamps.db --provider amdb --id 1847
 anime-timestamp-db source-anchor --db artifacts/timestamps.db --anchor amdb:18472 --title-refs
 anime-timestamp-db source-lookup --db artifacts/timestamps.db --source baha --episode-key 123456
 ```
+
+<a id="section-09"></a>
 
 ## Usage
 
@@ -173,6 +245,8 @@ anime-timestamp-db lookup --db artifacts/timestamps.db --mapping-db mappings.db 
 # Source-specific intervals without proven cross-database identity
 anime-timestamp-db source-lookup --db artifacts/timestamps.db --source baha --episode-key 123456
 ```
+
+<a id="section-10"></a>
 
 ## Python integration
 
@@ -193,6 +267,8 @@ segments = resolver.get_segments_by_episode("mal", "5114", 1)
 key = resolver.episode_key("amdb", "18472", 1)
 consensus = resolver.get_consensus_by_anchor("amdb:18472", key) if key else []
 ```
+
+<a id="section-11"></a>
 
 ## Practical ways to use the database
 
@@ -262,7 +338,10 @@ anime-timestamp-db source-lookup --db timestamps.db --source baha --episode-key 
 
 Use the release manifests and SHA-256 checksums to pin compatible database versions. The timestamp release records the exact mapping database hash used during its build; mismatched snapshots may produce missed lookups or anchor redirects.
 
-## Additional external timestamp providers
+<a id="section-12"></a>
+
+<details>
+<summary><strong>Additional external timestamp providers</strong></summary>
 
 Optional crawlers and source-only checkpoint importers are available for
 [IntroDB](https://introdb.app/),
@@ -285,7 +364,12 @@ source-only unless independently proven.
 See [external source setup](docs/EXTERNAL_API_SOURCES.md) and
 [provider acknowledgment and rights](EXTERNAL_SOURCES_NOTICE.md).
 
-## API collection and release imports
+</details>
+
+<a id="section-13"></a>
+
+<details>
+<summary><strong>API collection and release imports</strong></summary>
 
 Two separate collectors query AniSkip v2 (MAL/episode) and Anime Skip GraphQL (AniList/title episodes). They are rate-limited, checkpointable and can resume after interrupted runs. The crawler does not infer coverage of undiscovered episodes from a successful response about earlier episodes.
 
@@ -300,6 +384,10 @@ anime-timestamp-db build \
   --allow-api-redistribution
 ```
 
+</details>
+
+<a id="section-14"></a>
+
 ## Database and releases
 
 Permanent downloads are published in GitHub Releases (tags or manual release runs). Each release contains `timestamps.db`, `timestamps-evidence.db`, compressed copies, `manifest.json`, `audit.json`, `SHA256SUMS`, benchmark results and required notices.
@@ -307,6 +395,8 @@ Permanent downloads are published in GitHub Releases (tags or manual release run
 - [Releases](https://github.com/anime-db-project/anime-timestamp-db/releases)
 
 This project is independent of **anime-db-bot** and is not required by the bot. Its schema, input coverage and upstream usage terms should be checked before integration or redistribution.
+
+<a id="section-15"></a>
 
 ## Distribution files
 
@@ -322,7 +412,10 @@ GitHub Releases are the supported download channel. The compact runtime SQLite i
 | `SHA256SUMS` | SHA-256 checksum list |
 | `DATA_LICENSE.md / THIRD_PARTY_NOTICES.md` | Upstream attribution and license notices |
 
-## Auditing and reproducibility
+<a id="section-16"></a>
+
+<details>
+<summary><strong>Auditing and reproducibility</strong></summary>
 
 Every build is checked for SQLite integrity and foreign-key consistency, valid nonnegative intervals, valid episode and title references, consensus membership consistency and non-empty coverage. Validation covers both the strict staging databases and compact distributions; rejected/unknown matches should never leak into normalized segments.
 
@@ -334,9 +427,18 @@ anime-timestamp-db audit \
   --evidence-db artifacts/timestamps-evidence.db
 ```
 
-## Integration boundaries
+</details>
+
+<a id="section-17"></a>
+
+<details>
+<summary><strong>Integration boundaries</strong></summary>
 
 This project is a standalone timestamp dataset, not a mandatory dependency of anime-db-bot. It does not query streaming sites during normal database builds, does not promise that a title has skip data, and does not make unsafe season or episode matches to maximize reported coverage.
+
+</details>
+
+<a id="section-18"></a>
 
 ## Documentation
 
@@ -344,6 +446,8 @@ This project is a standalone timestamp dataset, not a mandatory dependency of an
 - [API crawling, checkpoints, and publishing](docs/CRAWLING.md)
 - [API source notice](ANIME_SKIP_API_NOTICE.md) · [Open Anime Timestamps notice](OPEN_ANIME_TIMESTAMPS_NOTICE.md)
 - [Data licensing](DATA_LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+<a id="section-19"></a>
 
 ## License and attribution
 

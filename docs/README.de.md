@@ -1,4 +1,4 @@
-> **KI-unterstütztes Projekt:** Dieses Projekt wurde mit Hilfe von KI entwickelt.
+> **KI-unterstütztes Projekt:** Mit Unterstützung von KI entwickelt.
 
 <p align="center">
   <a href="../README.md">English</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <strong>Deutsch</strong> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a>
@@ -7,12 +7,14 @@
 # anime-timestamp-db
 
 [![CI](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/ci.yml/badge.svg)](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/ci.yml)
-[![Releases](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/release.yml/badge.svg)](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/release.yml)
+[![Releases](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/release.yml/badge.svg)](https://github.com/anime-db-project/anime-timestamp-db/releases)
 [![Python](https://img.shields.io/badge/Python-3.11--3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Code license](https://img.shields.io/badge/Code-Apache%202.0-D22128.svg)](../LICENSE)
 [![Data license](https://img.shields.io/badge/Data-ODbL%201.0%20%2B%20upstream%20terms-555555.svg)](../DATA_LICENSE.md)
 
-Ein eigenständiges SQLite-Projekt für überspringbare Anime-Segmente wie Openings, Endings, Rückblicke und Vorschauen mit nachvollziehbarer Datenherkunft.
+Eigenständige SQLite-Sammlung für Opening-, Ending-, Rückblick- und andere Episodenintervalle. Bestätigte Datensätze verwenden AMDB-Identitäten; ungeklärte Daten sind weiterhin über Quell-IDs abrufbar.
+
+<a id="database-overview"></a>
 
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## Datenbank in Zahlen
@@ -60,6 +62,47 @@ Release-Snapshot: **2026-12-03**, [v2026.12.03.48](https://github.com/anime-db-p
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 
+<a id="start-here"></a>
+
+**Erste Schritte.** Die [SQLite-Release](https://github.com/anime-db-project/anime-timestamp-db/releases/latest) ermöglicht lokale Intervallsuchen. Quellintervalle sind nicht mit Konsensintervallen gleichzusetzen; beachte Episoden-IDs und Quelllizenzen.
+
+<a id="contents"></a>
+
+<details>
+<summary><strong>Inhalt und Navigation</strong></summary>
+
+Die Kernstatistik bleibt sichtbar; weitere Informationen lassen sich gezielt aufklappen.
+
+- [Datenbankstatistik](#database-overview)
+- [Direktzugriff](#start-here)
+- **Projekt verwenden**
+  - [Funktionen](#section-01)
+  - [Datenquellen](#section-02)
+  - [Quellenabdeckung und Normalisierung](#section-03)
+  - [Titel- und Folgenidentität](#section-04)
+  - [Runtime- und Evidenzschema](#section-05)
+  - [Konsens und Herkunft](#section-06)
+  - [Schnellstart](#section-07)
+  - [Kommandozeile](#section-08)
+- **Datenmodell und Betrieb**
+  - [Verwendung](#section-09)
+  - [Python-Integration](#section-10)
+  - [Einsatzmöglichkeiten der Timestamp-Datenbank](#section-11)
+  - [API-Sammlung und Release-Import](#section-12)
+  - [Datenbanken und Releases](#section-13)
+  - [Distributionsdateien](#section-14)
+  - [Audit und Reproduzierbarkeit](#section-15)
+  - [Integrationsgrenzen](#section-16)
+  - [Dokumentation](#section-17)
+- **Weitere technische Details**
+  - [Lizenz und Quellenangaben](#section-18)
+
+</details>
+
+**Anleitungen und technische Referenz.** Wichtige Anleitungen sind sichtbar; große Nachschlagewerke lassen sich bei Bedarf aufklappen.
+
+<a id="section-01"></a>
+
 ## Funktionen
 
 - Zuordnung zu Titeln und Folgen anhand bestätigter Anime-Mapping-DB-Identitäten.
@@ -67,6 +110,8 @@ Release-Snapshot: **2026-12-03**, [v2026.12.03.48](https://github.com/anime-db-p
 - Nachvollziehbare Konsensintervalle ohne doppelte Gewichtung von Spiegelquellen.
 - Separate Laufzeit- und Evidenzdatenbanken mit Audits und Prüfsummen.
 - Import öffentlicher Datensätze sowie fortsetzbare AniSkip-/Anime-Skip-API-Sammler.
+
+<a id="section-02"></a>
 
 ## Datenquellen
 
@@ -82,7 +127,10 @@ Reguläre Builds verwenden öffentliche Datensätze und einen Snapshot von Anime
 
 Normalisierte Titel verwenden `amdb:<anchor_id>`. Folgennummern verschiedener Anbieter werden nur bei nachgewiesener Identität verknüpft; unklare Angaben bleiben quellenspezifisch. [Schemaspezifikation](../docs/SCHEMA.md).
 
-## Quellenabdeckung und Normalisierung
+<a id="section-03"></a>
+
+<details>
+<summary><strong>Quellenabdeckung und Normalisierung</strong></summary>
 
 Die Quellen verwenden verschiedene Titelkennungen, Folgennummerierungen und Abdeckungsgrade. Ein gültiges Intervall beweist nicht automatisch dieselbe Folge bei MAL und AniList. Der Builder unterscheidet normalisierte, quellenspezifische und verworfene Beobachtungen.
 
@@ -92,7 +140,12 @@ Die Quellen verwenden verschiedene Titelkennungen, Folgennummerierungen und Abde
 - Baha Anime Skip: Bahamut-eigene `videoSn`-Folgen ohne erfundene MAL-/AniList-Folgenidentitäten.
 - AniSkip-/Anime-Skip-APIs: verifizierte Checkpoints können die Bulk-Daten unter Beachtung der Rechte ergänzen.
 
-## Titel- und Folgenidentität
+</details>
+
+<a id="section-04"></a>
+
+<details>
+<summary><strong>Titel- und Folgenidentität</strong></summary>
 
 Anime Mapping DB liefert die Titelidentität. Normale Titel tragen `anchor_id` beziehungsweise `amdb:<anchor_id>`. Die Timestamp-Datenbank kopiert nicht den gesamten externen ID-Graphen. Für `mal`, `anilist`, `anidb` usw. kann eine separate `mappings.db` eingebunden werden.
 
@@ -111,7 +164,12 @@ anime-mapping-db (verified amdb:<anchor_id>)
             source_segments
 ```
 
-## Runtime- und Evidenzschema
+</details>
+
+<a id="section-05"></a>
+
+<details>
+<summary><strong>Runtime- und Evidenzschema</strong></summary>
 
 Die kompakte `timestamps.db` ist für Anwendungen gedacht. `titles` speichert AMDB-Anker, `episodes` Wiedergabeeinheiten, `episode_ids` belegte Anbieterfolgen, `episode_refs` Quellverweise und `segments` normalisierte Abschnitte.
 
@@ -131,11 +189,20 @@ Die kompakte `timestamps.db` ist für Anwendungen gedacht. `titles` speichert AM
 
 `timestamps-evidence.db` speichert Ursprungsdateien, Hashes, Normalisierungsentscheidungen und ursprüngliche Zeitbereiche. Sie dient Audit und Reproduzierbarkeit, nicht dem üblichen Playback-Lookup. Alle Zeitwerte sind ganze Millisekunden.
 
-## Konsens und Herkunft
+</details>
+
+<a id="section-06"></a>
+
+<details>
+<summary><strong>Konsens und Herkunft</strong></summary>
 
 Konsens wird unabhängig von Originalbeobachtungen mit einem gewichteten Median errechnet. Toleranzen, Zuordnungsgewichte und unabhängige Datenherkunft werden berücksichtigt; Spiegel erhöhen nicht die Stimmenzahl. Ausgeschlossene Zeilen bleiben abfragbar.
 
 Die Standardtoleranz für Abschnittsgrenzen beträgt 5 Sekunden; `--consensus-tolerance-ms` ändert sie. Konsens ist eine Empfehlung und keine Garantie für identische Schnittfassungen aller Streams.
+
+</details>
+
+<a id="section-07"></a>
 
 ## Schnellstart
 
@@ -149,6 +216,8 @@ anime-timestamp-db build --output-dir artifacts
 anime-timestamp-db audit --db artifacts/timestamps.db --evidence-db artifacts/timestamps-evidence.db
 ```
 
+<a id="section-08"></a>
+
 ## Kommandozeile
 
 Das CLI erstellt Schemas, baut Datenbanken, zeigt Informationen, auditiert und sucht sowohl normalisierte als auch quelleneigene Abschnitte. `lookup` benötigt `--episode` oder `--episode-key`, unterstützt Quellenfilter und Konsensabfragen. Für fremde Titel-IDs ist `mappings.db` nötig.
@@ -160,6 +229,8 @@ anime-timestamp-db lookup --db artifacts/timestamps.db --provider amdb --id 1847
 anime-timestamp-db source-anchor --db artifacts/timestamps.db --anchor amdb:18472 --title-refs
 anime-timestamp-db source-lookup --db artifacts/timestamps.db --source baha --episode-key 123456
 ```
+
+<a id="section-09"></a>
 
 ## Verwendung
 
@@ -173,6 +244,8 @@ anime-timestamp-db lookup --db artifacts/timestamps.db --mapping-db mappings.db 
 # Quellspezifische Intervalle ohne bestätigte Identität
 anime-timestamp-db source-lookup --db artifacts/timestamps.db --source baha --episode-key 123456
 ```
+
+<a id="section-10"></a>
 
 ## Python-Integration
 
@@ -193,6 +266,8 @@ segments = resolver.get_segments_by_episode("mal", "5114", 1)
 key = resolver.episode_key("amdb", "18472", 1)
 consensus = resolver.get_consensus_by_anchor("amdb:18472", key) if key else []
 ```
+
+<a id="section-11"></a>
 
 ## Einsatzmöglichkeiten der Timestamp-Datenbank
 
@@ -262,6 +337,8 @@ anime-timestamp-db source-lookup --db timestamps.db --source baha --episode-key 
 
 Bei gemeinsamer Nutzung kompatible Versionen, Manifeste und SHA-256 prüfen. Der Timestamp-Build hält den Hash der verwendeten Mapping DB fest.
 
+<a id="section-12"></a>
+
 ## API-Sammlung und Release-Import
 
 Unabhängige Sammler nutzen AniSkip v2 (MAL/Folge) und Anime Skip GraphQL (AniList/Titelfolgen). Rate Limits und dauerhafte Checkpoints erlauben die Wiederaufnahme. Spätere Folgen dürfen nicht als vollständig geprüft gelten, nur weil frühere Treffer haben.
@@ -277,6 +354,8 @@ anime-timestamp-db build \
   --allow-api-redistribution
 ```
 
+<a id="section-13"></a>
+
 ## Datenbanken und Releases
 
 Dauerhafte Datenbank-Downloads werden in GitHub Releases (Tags oder manuell) veröffentlicht. Jedes Release enthält `timestamps.db`, `timestamps-evidence.db`, komprimierte Varianten, `manifest.json`, `audit.json`, `performance.json`, `SHA256SUMS` und Quellenhinweise.
@@ -284,6 +363,8 @@ Dauerhafte Datenbank-Downloads werden in GitHub Releases (Tags oder manuell) ver
 - [Releases](https://github.com/anime-db-project/anime-timestamp-db/releases)
 
 Das Projekt ist von **anime-db-bot** unabhängig und keine erforderliche Bot-Abhängigkeit. Vor Integration oder Weitergabe sind Schema, Datenabdeckung und Quellbedingungen zu prüfen.
+
+<a id="section-14"></a>
 
 ## Distributionsdateien
 
@@ -299,7 +380,10 @@ GitHub Releases ist der empfohlene Download-Kanal. Runtime- und Evidenzdaten ble
 | `SHA256SUMS` | SHA-256-Prüfsummen |
 | `DATA_LICENSE.md / THIRD_PARTY_NOTICES.md` | Lizenzen und Quellenhinweise |
 
-## Audit und Reproduzierbarkeit
+<a id="section-15"></a>
+
+<details>
+<summary><strong>Audit und Reproduzierbarkeit</strong></summary>
 
 Jeder Build prüft SQLite-Integrität, Fremdschlüssel, gültige Intervalle, Titel-/Folgenbeziehungen, Konsensmitglieder und nicht leere Quelldaten. Strenge Zwischenformen und kompakte Distributionen werden kontrolliert; abgewiesene Zuordnungen dürfen nicht als normale Abschnitte erscheinen.
 
@@ -311,9 +395,18 @@ anime-timestamp-db audit \
   --evidence-db artifacts/timestamps-evidence.db
 ```
 
-## Integrationsgrenzen
+</details>
+
+<a id="section-16"></a>
+
+<details>
+<summary><strong>Integrationsgrenzen</strong></summary>
 
 Das Projekt ist unabhängig vom anime-db-bot und für ihn nicht verpflichtend. Normale Datenbank-Builds durchsuchen keine Streamingseiten, garantieren keine Abschnitte für jeden Titel und erzwingen keine unsicheren Folgenzuordnungen.
+
+</details>
+
+<a id="section-17"></a>
 
 ## Dokumentation
 
@@ -321,6 +414,8 @@ Das Projekt ist unabhängig vom anime-db-bot und für ihn nicht verpflichtend. N
 - [API crawling, checkpoints, and publishing](../docs/CRAWLING.md)
 - [API source notice](../ANIME_SKIP_API_NOTICE.md) · [Open Anime Timestamps notice](../OPEN_ANIME_TIMESTAMPS_NOTICE.md)
 - [Data licensing](../DATA_LICENSE.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+
+<a id="section-18"></a>
 
 ## Lizenz und Quellenangaben
 

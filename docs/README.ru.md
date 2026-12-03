@@ -7,12 +7,14 @@
 # anime-timestamp-db
 
 [![CI](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/ci.yml/badge.svg)](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/ci.yml)
-[![Releases](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/release.yml/badge.svg)](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/release.yml)
+[![Releases](https://github.com/anime-db-project/anime-timestamp-db/actions/workflows/release.yml/badge.svg)](https://github.com/anime-db-project/anime-timestamp-db/releases)
 [![Python](https://img.shields.io/badge/Python-3.11--3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Code license](https://img.shields.io/badge/Code-Apache%202.0-D22128.svg)](../LICENSE)
 [![Data license](https://img.shields.io/badge/Data-ODbL%201.0%20%2B%20upstream%20terms-555555.svg)](../DATA_LICENSE.md)
 
-Самостоятельный инструмент и база SQLite с интервалами пропуска в сериях аниме: опенинги, эндинги, рекапы, превью и другие сегменты, с проверяемым происхождением записей.
+Самостоятельная SQLite-база интервалов опенингов, эндингов, рекапов и других фрагментов серий. Подтверждённые записи связываются с AMDB, остальные остаются доступными по исходным ID.
+
+<a id="database-overview"></a>
 
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## Статистика базы таймкодов
@@ -60,6 +62,47 @@
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 
+<a id="start-here"></a>
+
+**С чего начать.** Скачайте [SQLite из релиза](https://github.com/anime-db-project/anime-timestamp-db/releases/latest) для локального получения интервалов. Исходные таймкоды и консенсусные диапазоны не одно и то же: перед интеграцией проверяйте идентификаторы серий и лицензии источников.
+
+<a id="contents"></a>
+
+<details>
+<summary><strong>Содержание и навигация</strong></summary>
+
+Основные показатели видны сразу; подробные разделы раскрываются по нажатию.
+
+- [Статистика баз данных](#database-overview)
+- [Быстрые ссылки](#start-here)
+- **Начало работы**
+  - [Возможности](#section-01)
+  - [Источники данных](#section-02)
+  - [Покрытие и нормализация источников](#section-03)
+  - [Идентификаторы тайтлов и серий](#section-04)
+  - [Схема runtime- и evidence-баз](#section-05)
+  - [Консенсус и происхождение данных](#section-06)
+  - [Быстрый старт](#section-07)
+  - [Командная строка](#section-08)
+- **Устройство данных и эксплуатация**
+  - [Использование](#section-09)
+  - [Интеграция через Python](#section-10)
+  - [Варианты использования базы таймкодов](#section-11)
+  - [API-сборщики и импорт в релизы](#section-12)
+  - [Базы данных и релизы](#section-13)
+  - [Файлы сборок и релизов](#section-14)
+  - [Аудит и воспроизводимость](#section-15)
+  - [Границы применения](#section-16)
+  - [Документация](#section-17)
+- **Дополнительные технические сведения**
+  - [Лицензия и атрибуция](#section-18)
+
+</details>
+
+**Руководства и технические сведения.** Основные инструкции открыты. Большие справочники и дополнительные технические подробности можно раскрыть при необходимости.
+
+<a id="section-01"></a>
+
 ## Возможности
 
 - Привязка таймкодов к тайтлам и сериям через проверенные идентификаторы Anime Mapping DB.
@@ -67,6 +110,8 @@
 - Расчёт консенсуса по независимым наблюдениям без повторного учёта зеркал.
 - Отдельные компактная runtime-база, доказательства, аудит и контрольные суммы.
 - Импорт статических баз и возобновляемые сборщики API AniSkip / Anime Skip.
+
+<a id="section-02"></a>
 
 ## Источники данных
 
@@ -82,7 +127,10 @@
 
 Нормализованные записи используют общий ID `amdb:<anchor_id>`. Номера серий между сервисами связываются только при проверенных соответствиях; спорные данные остаются доступными в исходном виде. [Контракт схемы](../docs/SCHEMA.md).
 
-## Покрытие и нормализация источников
+<a id="section-03"></a>
+
+<details>
+<summary><strong>Покрытие и нормализация источников</strong></summary>
 
 Источники таймкодов различаются системой ID, нумерацией серий и полнотой покрытия. Корректный интервал ещё не доказывает, что перед нами та же серия в MAL или AniList. Сборщик разделяет нормализованные, доступные по исходному ID и отклонённые данные, вместо того чтобы создавать ложные соответствия.
 
@@ -92,7 +140,12 @@
 - Baha Anime Skip: серии по собственным ключам `videoSn`; данные остаются доступными по ним без выдумывания ID MAL/AniList.
 - API AniSkip и Anime Skip: сохранённые контрольные точки могут дополнять открытые файлы после проверки и учёта прав.
 
-## Идентификаторы тайтлов и серий
+</details>
+
+<a id="section-04"></a>
+
+<details>
+<summary><strong>Идентификаторы тайтлов и серий</strong></summary>
 
 Идентичность тайтлов предоставляет Anime Mapping DB. Нормализованный тайтл использует `anchor_id`, публично — `amdb:<anchor_id>`. База таймкодов не дублирует весь граф ID и внешние aliases. Для поиска по `mal`, `anilist`, `anidb` и другим ID приложение подключает отдельную `mappings.db`.
 
@@ -111,7 +164,12 @@ anime-mapping-db (verified amdb:<anchor_id>)
             source_segments
 ```
 
-## Схема runtime- и evidence-баз
+</details>
+
+<a id="section-05"></a>
+
+<details>
+<summary><strong>Схема runtime- и evidence-баз</strong></summary>
 
 Компактная `timestamps.db` предназначена для приложений. Таблица `titles` содержит стабильные AMDB anchors, `episodes` — нормализованные единицы воспроизведения, `episode_ids` — подтверждённую нумерацию по провайдерам, `episode_refs` — оригинальные ссылки на серии, `segments` — сопоставленные интервалы.
 
@@ -131,11 +189,20 @@ anime-mapping-db (verified amdb:<anchor_id>)
 
 `timestamps-evidence.db` хранит снимки исходных файлов, хеши, решения нормализации и первоначальные интервалы. Она нужна для аудита и атрибуции, а не для обычного воспроизведения. Временные границы в базе хранятся целыми миллисекундами.
 
-## Консенсус и происхождение данных
+</details>
+
+<a id="section-06"></a>
+
+<details>
+<summary><strong>Консенсус и происхождение данных</strong></summary>
 
 Консенсус вычисляется отдельно от исходных записей. Взвешенная медиана группирует совместимые интервалы с заданной погрешностью, учитывает достоверность сопоставления и не считает зеркала одного источника несколькими голосами. Неподходящие или агрегированные записи сохраняются, но не голосуют.
 
 Стандартный допуск границ — 5 секунд; его можно изменить через `--consensus-tolerance-ms`. Итоговый диапазон — производный вариант, а не гарантия совпадения времени во всех изданиях. Для точного воспроизведения учитывайте исходные наблюдения.
+
+</details>
+
+<a id="section-07"></a>
 
 ## Быстрый старт
 
@@ -149,6 +216,8 @@ anime-timestamp-db build --output-dir artifacts
 anime-timestamp-db audit --db artifacts/timestamps.db --evidence-db artifacts/timestamps-evidence.db
 ```
 
+<a id="section-08"></a>
+
 ## Командная строка
 
 CLI создаёт пустую схему, собирает данные, показывает состояние баз, проводит аудит, ищет нормализованные и исходные записи. `lookup` принимает `--episode` либо `--episode-key`, умеет фильтровать источник и показывать consensus. Для ID вне `amdb` подключайте совместимую `mappings.db`.
@@ -160,6 +229,8 @@ anime-timestamp-db lookup --db artifacts/timestamps.db --provider amdb --id 1847
 anime-timestamp-db source-anchor --db artifacts/timestamps.db --anchor amdb:18472 --title-refs
 anime-timestamp-db source-lookup --db artifacts/timestamps.db --source baha --episode-key 123456
 ```
+
+<a id="section-09"></a>
 
 ## Использование
 
@@ -173,6 +244,8 @@ anime-timestamp-db lookup --db artifacts/timestamps.db --mapping-db mappings.db 
 # Исходные интервалы без подтверждённого межбазового соответствия
 anime-timestamp-db source-lookup --db artifacts/timestamps.db --source baha --episode-key 123456
 ```
+
+<a id="section-10"></a>
 
 ## Интеграция через Python
 
@@ -193,6 +266,8 @@ segments = resolver.get_segments_by_episode("mal", "5114", 1)
 key = resolver.episode_key("amdb", "18472", 1)
 consensus = resolver.get_consensus_by_anchor("amdb:18472", key) if key else []
 ```
+
+<a id="section-11"></a>
 
 ## Варианты использования базы таймкодов
 
@@ -262,7 +337,10 @@ anime-timestamp-db source-lookup --db timestamps.db --source baha --episode-key 
 
 При совместном использовании сверяйте версии, SHA-256 и манифесты. Релиз таймкодов фиксирует точный хеш использованной mapping-базы; несовместимые снимки могут привести к пропущенным совпадениям или редиректам anchor.
 
-## API-сборщики и импорт в релизы
+<a id="section-12"></a>
+
+<details>
+<summary><strong>API-сборщики и импорт в релизы</strong></summary>
 
 Два независимых сборщика используют AniSkip v2 (MAL/серия) и Anime Skip GraphQL (AniList/серии). Запросы ограничены, состояние сохраняется и работа возобновляется после перерыва. Наличие ответа для ранней серии не доказывает, что все последующие серии уже проверены.
 
@@ -277,6 +355,10 @@ anime-timestamp-db build \
   --allow-api-redistribution
 ```
 
+</details>
+
+<a id="section-13"></a>
+
 ## Базы данных и релизы
 
 Постоянные файлы баз публикуются в GitHub Releases по тегам или вручную. Релиз содержит `timestamps.db`, `timestamps-evidence.db`, сжатые версии, `manifest.json`, `audit.json`, `performance.json`, `SHA256SUMS` и уведомления об источниках.
@@ -284,6 +366,8 @@ anime-timestamp-db build \
 - [Releases](https://github.com/anime-db-project/anime-timestamp-db/releases)
 
 Проект независим от **anime-db-bot** и не является обязательной зависимостью бота. Перед интеграцией или распространением учитывайте покрытие источников, схему и условия использования данных.
+
+<a id="section-14"></a>
 
 ## Файлы сборок и релизов
 
@@ -299,7 +383,10 @@ anime-timestamp-db build \
 | `SHA256SUMS` | Контрольные суммы SHA-256 |
 | `DATA_LICENSE.md / THIRD_PARTY_NOTICES.md` | Уведомления об авторстве и лицензиях |
 
-## Аудит и воспроизводимость
+<a id="section-15"></a>
+
+<details>
+<summary><strong>Аудит и воспроизводимость</strong></summary>
 
 Каждая сборка проверяется на целостность и внешние ключи SQLite, корректность интервалов, ссылки на тайтлы и серии, состав консенсуса и наличие реальных данных. Проверяются строгие промежуточные и компактные выходные базы. Отвергнутые соответствия не должны проникать в нормализованные записи.
 
@@ -311,9 +398,18 @@ anime-timestamp-db audit \
   --evidence-db artifacts/timestamps-evidence.db
 ```
 
-## Границы применения
+</details>
+
+<a id="section-16"></a>
+
+<details>
+<summary><strong>Границы применения</strong></summary>
 
 Проект самостоятельный и не является обязательной частью anime-db-bot. Обычная сборка не обходит стриминговые сайты, не гарантирует наличие таймкодов для каждого тайтла и не объединяет сомнительные сезоны/серии ради увеличения покрытия.
+
+</details>
+
+<a id="section-17"></a>
 
 ## Документация
 
@@ -321,6 +417,8 @@ anime-timestamp-db audit \
 - [API crawling, checkpoints, and publishing](../docs/CRAWLING.md)
 - [API source notice](../ANIME_SKIP_API_NOTICE.md) · [Open Anime Timestamps notice](../OPEN_ANIME_TIMESTAMPS_NOTICE.md)
 - [Data licensing](../DATA_LICENSE.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+
+<a id="section-18"></a>
 
 ## Лицензия и атрибуция
 
