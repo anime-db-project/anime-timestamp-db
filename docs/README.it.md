@@ -17,21 +17,21 @@ Strumento indipendente e database SQLite di segmenti saltabili degli episodi ani
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## Il database in numeri
 
-**61,411 episodi normalizzati · 272,418 intervalli · 140,183 consensi**
+**61,425 episodi normalizzati · 273,535 intervalli · 140,212 consensi**
 
 Sono metriche diverse, da non sommare come titoli o scene. Gli intervalli nativi non risolti sono consultabili ma non contano come episodi normalizzati.
 
 | Indicatore | Valore |
 | --- | ---: |
-| Titoli AMDB con intervalli | **4,820** |
-| Episodi normalizzati | **61,411** |
-| Intervalli associati | **272,418** |
+| Titoli AMDB con intervalli | **4,821** |
+| Episodi normalizzati | **61,425** |
+| Intervalli associati | **273,535** |
 | Intervalli nativi non risolti | **81,686** |
-| Intervalli di consenso | **140,183** |
-| Collegamenti del consenso | **245,096** |
-| Record di prova | **397,914** |
+| Intervalli di consenso | **140,212** |
+| Collegamenti del consenso | **246,213** |
+| Record di prova | **399,099** |
 | Snapshot delle fonti | **8** |
-| Dimensione SQLite | **71.5 MiB** |
+| Dimensione SQLite | **71.7 MiB** |
 | SQLite compresso | **18.6 MiB** |
 
 ### Prestazioni delle query locali
@@ -40,23 +40,23 @@ Sono metriche diverse, da non sommare come titoli o scene. Gli intervalli nativi
 
 | Indicatore | Valore |
 | --- | ---: |
-| Mediana | **0.778 ms** |
-| p95 | **0.866 ms** |
-| p99 | **1.005 ms** |
-| Query sequenziali/s | **1,265** |
+| Mediana | **0.594 ms** |
+| p95 | **0.670 ms** |
+| p99 | **0.896 ms** |
+| Query sequenziali/s | **1,650** |
 
 **Intervalli di consenso**
 
 | Indicatore | Valore |
 | --- | ---: |
-| Mediana | **0.724 ms** |
-| p95 | **0.761 ms** |
-| p99 | **0.787 ms** |
-| Query sequenziali/s | **1,371** |
+| Mediana | **0.548 ms** |
+| p95 | **0.584 ms** |
+| p99 | **0.623 ms** |
+| Query sequenziali/s | **1,812** |
 
 Query sequenziali con cache calda sulla SQLite pubblicata, Linux / Python 3.12; 250 episodi × 2 round. Non misura la latenza API.
 
-Snapshot della release: **2026-12-01**, [v2026.12.01.47](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.01.47). [Manifest attuale](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Snapshot della release: **2026-12-03**, [v2026.12.03.48](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.48). [Manifest attuale](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 
