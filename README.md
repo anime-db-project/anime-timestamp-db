@@ -19,21 +19,21 @@ An independent SQLite collection of opening, ending, recap and other episode int
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## Database at a glance
 
-**61,425 normalized episodes · 273,535 mapped intervals · 140,212 consensus intervals**
+**61,429 normalized episodes · 273,831 mapped intervals · 140,226 consensus intervals**
 
 These are separate metrics and must not be added as unique anime or scenes. Source-only observations are accessible but are not counted as normalized episodes.
 
 | Metric | Value |
 | --- | ---: |
-| AMDB titles with timestamp data | **4,821** |
-| Normalized episodes | **61,425** |
-| Mapped source intervals | **273,535** |
+| AMDB titles with timestamp data | **4,822** |
+| Normalized episodes | **61,429** |
+| Mapped source intervals | **273,831** |
 | Unresolved source-only intervals | **81,686** |
-| Consensus intervals | **140,212** |
-| Consensus evidence memberships | **246,213** |
-| Evidence records | **399,099** |
+| Consensus intervals | **140,226** |
+| Consensus evidence memberships | **246,509** |
+| Evidence records | **399,429** |
 | Input snapshots | **8** |
-| Runtime SQLite size | **71.7 MiB** |
+| Runtime SQLite size | **71.8 MiB** |
 | Compressed SQLite size | **18.6 MiB** |
 
 ### Local lookup performance
@@ -42,23 +42,23 @@ These are separate metrics and must not be added as unique anime or scenes. Sour
 
 | Metric | Value |
 | --- | ---: |
-| Median | **0.594 ms** |
-| p95 | **0.670 ms** |
-| p99 | **0.896 ms** |
-| Sequential queries/s | **1,650** |
+| Median | **0.789 ms** |
+| p95 | **0.873 ms** |
+| p99 | **0.932 ms** |
+| Sequential queries/s | **1,250** |
 
 **Consensus intervals**
 
 | Metric | Value |
 | --- | ---: |
-| Median | **0.548 ms** |
-| p95 | **0.584 ms** |
-| p99 | **0.623 ms** |
-| Sequential queries/s | **1,812** |
+| Median | **0.743 ms** |
+| p95 | **0.787 ms** |
+| p99 | **0.848 ms** |
+| Sequential queries/s | **1,336** |
 
 Warm-cache sequential read-only queries on released SQLite, Linux / Python 3.12; 250 sampled episodes × 2 rounds. These are local lookup measurements, not network/API latency.
 
-Release snapshot: **2026-12-03**, [v2026.12.03.48](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.48). [Current release manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Release snapshot: **2026-12-03**, [v2026.12.03.49](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.49). [Current release manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 

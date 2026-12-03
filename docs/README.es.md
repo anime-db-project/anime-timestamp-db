@@ -19,21 +19,21 @@ Base SQLite independiente con intervalos de openings, endings, resúmenes y otro
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## El dataset en cifras
 
-**61,425 episodios normalizados · 273,535 intervalos · 140,212 consensos**
+**61,429 episodios normalizados · 273,831 intervalos · 140,226 consensos**
 
 Son métricas diferentes y no deben sumarse como títulos o escenas. Los intervalos nativos sin resolver se pueden consultar, pero no cuentan como episodios normalizados.
 
 | Indicador | Valor |
 | --- | ---: |
-| Títulos AMDB con intervalos | **4,821** |
-| Episodios normalizados | **61,425** |
-| Intervalos asociados | **273,535** |
+| Títulos AMDB con intervalos | **4,822** |
+| Episodios normalizados | **61,429** |
+| Intervalos asociados | **273,831** |
 | Intervalos nativos no resueltos | **81,686** |
-| Intervalos de consenso | **140,212** |
-| Relaciones de consenso | **246,213** |
-| Registros de evidencia | **399,099** |
+| Intervalos de consenso | **140,226** |
+| Relaciones de consenso | **246,509** |
+| Registros de evidencia | **399,429** |
 | Instantáneas de fuentes | **8** |
-| Tamaño SQLite | **71.7 MiB** |
+| Tamaño SQLite | **71.8 MiB** |
 | SQLite comprimido | **18.6 MiB** |
 
 ### Rendimiento de búsqueda local
@@ -42,23 +42,23 @@ Son métricas diferentes y no deben sumarse como títulos o escenas. Los interva
 
 | Indicador | Valor |
 | --- | ---: |
-| Mediana | **0.594 ms** |
-| p95 | **0.670 ms** |
-| p99 | **0.896 ms** |
-| Consultas secuenciales/s | **1,650** |
+| Mediana | **0.789 ms** |
+| p95 | **0.873 ms** |
+| p99 | **0.932 ms** |
+| Consultas secuenciales/s | **1,250** |
 
 **Intervalos de consenso**
 
 | Indicador | Valor |
 | --- | ---: |
-| Mediana | **0.548 ms** |
-| p95 | **0.584 ms** |
-| p99 | **0.623 ms** |
-| Consultas secuenciales/s | **1,812** |
+| Mediana | **0.743 ms** |
+| p95 | **0.787 ms** |
+| p99 | **0.848 ms** |
+| Consultas secuenciales/s | **1,336** |
 
 Consultas secuenciales con caché caliente sobre SQLite publicada, Linux / Python 3.12; 250 episodios × 2 rondas. No representan latencia de red/API.
 
-Versión de referencia: **2026-12-03**, [v2026.12.03.48](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.48). [Manifiesto actual](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Versión de referencia: **2026-12-03**, [v2026.12.03.49](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.49). [Manifiesto actual](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 

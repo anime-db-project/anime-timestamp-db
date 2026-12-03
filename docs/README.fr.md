@@ -19,21 +19,21 @@ Base SQLite autonome d’intervalles d’openings, endings, résumés et autres 
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## La base en chiffres
 
-**61,425 épisodes normalisés · 273,535 intervalles · 140,212 consensus**
+**61,429 épisodes normalisés · 273,831 intervalles · 140,226 consensus**
 
 Ces nombres mesurent des choses différentes et ne se cumulent pas comme des titres. Les plages natives non résolues restent consultables mais ne sont pas comptées comme épisodes normalisés.
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Titres AMDB avec intervalles | **4,821** |
-| Épisodes normalisés | **61,425** |
-| Intervalles associés | **273,535** |
+| Titres AMDB avec intervalles | **4,822** |
+| Épisodes normalisés | **61,429** |
+| Intervalles associés | **273,831** |
 | Plages non résolues | **81,686** |
-| Intervalles de consensus | **140,212** |
-| Membres des consensus | **246,213** |
-| Enregistrements de preuves | **399,099** |
+| Intervalles de consensus | **140,226** |
+| Membres des consensus | **246,509** |
+| Enregistrements de preuves | **399,429** |
 | Snapshots de sources | **8** |
-| Taille SQLite | **71.7 MiB** |
+| Taille SQLite | **71.8 MiB** |
 | SQLite compressée | **18.6 MiB** |
 
 ### Performance des recherches locales
@@ -42,23 +42,23 @@ Ces nombres mesurent des choses différentes et ne se cumulent pas comme des tit
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Médiane | **0.594 ms** |
-| p95 | **0.670 ms** |
-| p99 | **0.896 ms** |
-| Requêtes séquentielles/s | **1,650** |
+| Médiane | **0.789 ms** |
+| p95 | **0.873 ms** |
+| p99 | **0.932 ms** |
+| Requêtes séquentielles/s | **1,250** |
 
 **Intervalles de consensus**
 
 | Indicateur | Valeur |
 | --- | ---: |
-| Médiane | **0.548 ms** |
-| p95 | **0.584 ms** |
-| p99 | **0.623 ms** |
-| Requêtes séquentielles/s | **1,812** |
+| Médiane | **0.743 ms** |
+| p95 | **0.787 ms** |
+| p99 | **0.848 ms** |
+| Requêtes séquentielles/s | **1,336** |
 
 Lectures séquentielles sur SQLite publiée avec cache chaud, Linux / Python 3.12 ; 250 épisodes × 2 tours. Ce n'est pas la latence réseau/API.
 
-Instantané de version: **2026-12-03**, [v2026.12.03.48](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.48). [Manifeste actuel](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Instantané de version: **2026-12-03**, [v2026.12.03.49](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.49). [Manifeste actuel](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 

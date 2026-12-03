@@ -19,21 +19,21 @@ Eigenständige SQLite-Sammlung für Opening-, Ending-, Rückblick- und andere Ep
 <!-- BEGIN AUTO-GENERATED DATABASE STATS -->
 ## Datenbank in Zahlen
 
-**61,425 normalisierte Folgen · 273,535 zugeordnete Intervalle · 140,212 Konsensintervalle**
+**61,429 normalisierte Folgen · 273,831 zugeordnete Intervalle · 140,226 Konsensintervalle**
 
 Dies sind separate Kennzahlen und keine addierbaren Titelzahlen. Quelleneigene Bereiche bleiben abrufbar, gelten aber nicht als normalisierte Episoden.
 
 | Kennzahl | Wert |
 | --- | ---: |
-| AMDB-Titel mit Zeitstempeln | **4,821** |
-| Normalisierte Folgen | **61,425** |
-| Zugeordnete Intervalle | **273,535** |
+| AMDB-Titel mit Zeitstempeln | **4,822** |
+| Normalisierte Folgen | **61,429** |
+| Zugeordnete Intervalle | **273,831** |
 | Quelleneigene Intervalle | **81,686** |
-| Konsensintervalle | **140,212** |
-| Konsensmitgliedschaften | **246,213** |
-| Evidenzrecords | **399,099** |
+| Konsensintervalle | **140,226** |
+| Konsensmitgliedschaften | **246,509** |
+| Evidenzrecords | **399,429** |
 | Quell-Snapshots | **8** |
-| SQLite-Größe | **71.7 MiB** |
+| SQLite-Größe | **71.8 MiB** |
 | Komprimierte SQLite-Größe | **18.6 MiB** |
 
 ### Lokale Abfrageleistung
@@ -42,23 +42,23 @@ Dies sind separate Kennzahlen und keine addierbaren Titelzahlen. Quelleneigene B
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Median | **0.594 ms** |
-| p95 | **0.670 ms** |
-| p99 | **0.896 ms** |
-| Sequentielle Abfragen/s | **1,650** |
+| Median | **0.789 ms** |
+| p95 | **0.873 ms** |
+| p99 | **0.932 ms** |
+| Sequentielle Abfragen/s | **1,250** |
 
 **Konsensintervalle**
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Median | **0.548 ms** |
-| p95 | **0.584 ms** |
-| p99 | **0.623 ms** |
-| Sequentielle Abfragen/s | **1,812** |
+| Median | **0.743 ms** |
+| p95 | **0.787 ms** |
+| p99 | **0.848 ms** |
+| Sequentielle Abfragen/s | **1,336** |
 
 Sequentielle Abfragen auf Release-SQLite mit warmem Cache, Linux / Python 3.12; 250 Folgen × 2 Runden. Keine API-/Netzwerklatenz.
 
-Release-Snapshot: **2026-12-03**, [v2026.12.03.48](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.48). [Aktuelles Manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
+Release-Snapshot: **2026-12-03**, [v2026.12.03.49](https://github.com/anime-db-project/anime-timestamp-db/releases/tag/v2026.12.03.49). [Aktuelles Manifest](https://github.com/anime-db-project/anime-timestamp-db/releases/latest/download/manifest.json).
 
 <!-- END AUTO-GENERATED DATABASE STATS -->
 
