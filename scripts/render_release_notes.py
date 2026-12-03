@@ -65,7 +65,7 @@ def render(m: dict, performance: dict, previous: dict | None, tag: str) -> str:
     ]
     for label, key, src, old in rows:
         cur = int(src[key])
-        lines.append(f"| {label} | **{n(cur)}** | {delta(cur,old.get(key))} |")
+        lines.append(f"| {label} | **{n(cur)}** | {delta(cur, old.get(key))} |")
     lines.extend(
         [
             "",
@@ -118,7 +118,7 @@ def render(m: dict, performance: dict, previous: dict | None, tag: str) -> str:
     lines.extend(
         [
             "",
-            f"Warm-cache, sequential read-only SQLite on **{performance.get('environment','Linux/Python')}**, "
+            f"Warm-cache, sequential read-only SQLite on **{performance.get('environment', 'Linux/Python')}**, "
             f"{n(performance['sampled_episodes'])} episode samples × {n(performance['rounds'])} rounds. "
             "**These values are not network/API latency.** They depend on hardware, OS, SQLite, cache state and load.",
             "",
@@ -156,7 +156,7 @@ def render(m: dict, performance: dict, previous: dict | None, tag: str) -> str:
             "| --- | --- |",
             f"| Runtime audit | `{audit['runtime']['integrity_check']}` |",
             f"| Evidence audit | `{audit['evidence']['integrity_check']}` |",
-            f"| Foreign-key errors | {n(audit['runtime'].get('foreign_key_errors',0))} |",
+            f"| Foreign-key errors | {n(audit['runtime'].get('foreign_key_errors', 0))} |",
             f"| Runtime schema | `{m['schema_version']}` |",
             f"| Build format | `{m['build_format_version']}` |",
             f"| Identity namespace | `{m.get('identity', {}).get('namespace', 'amdb')}` |",
